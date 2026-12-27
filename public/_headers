@@ -1,2 +1,4 @@
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+# Also applied to 404s, so keep it short: a long or immutable cache would make a
+# file missed during a deploy stay missing in that visitor's browser.
+/static/*
+  Cache-Control: public, max-age=600

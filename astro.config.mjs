@@ -15,7 +15,7 @@ export default defineConfig({
   trailingSlash: 'never',
   devToolbar: { enabled: false },
   // Include CSS in the initial HTML to avoid three blocking stylesheet requests.
-  build: { format: 'file', inlineStylesheets: 'always' },
+  build: { format: 'file', inlineStylesheets: 'always', assets: 'static' },
   integrations: [sitemap()],
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   fonts: [
