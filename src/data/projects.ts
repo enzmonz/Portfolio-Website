@@ -71,9 +71,9 @@ export interface Project {
   statusNote?: string;
   year: string;
   /** Which visual treatment the showcase uses. */
-  presentation: 'flagship' | 'schema' | 'mobile' | 'storefront';
-  problem: string;
-  solution: string;
+  presentation: 'flagship' | 'schema' | 'mobile' | 'game' | 'architecture';
+  problem?: string;
+  solution?: string;
   stack: TechItem[];
   concepts: string[];
   highlights: Highlight[];
@@ -81,7 +81,7 @@ export interface Project {
   architecture: { title: string; caption: string; nodes: ArchitectureNode[] };
   /** Simplified entity overview for database projects. */
   schema?: { note: string; entities: SchemaEntity[]; relations: SchemaRelation[] };
-  /** Ordered step flow shown as a pipeline (Mobile Booking, SellBytes). */
+  /** Ordered step flow shown as a pipeline. */
   flow?: ArchitectureNode[];
   images: ProjectImage[];
   /** Placeholder slots shown where screenshots are still missing. */
@@ -218,76 +218,78 @@ export const projects: Project[] = [
   {
     slug: 'hospital-outpatient-database',
     index: '02',
-    title: 'Centralized Hospital Outpatient Services Database',
-    shortTitle: 'Hospital Outpatient Database',
-    category: 'Database Management System',
-    headline: 'A relational model connecting outpatient care, appointments, and billing.',
+    title: 'Hospital Outpatient Management System',
+    shortTitle: 'Hospital Outpatient System',
+    category: 'Full-Stack Academic System',
+    headline: 'One workflow for outpatient visits, from booking to billing.',
     summary:
-      'A relational database designed to centralize hospital outpatient service information, including patient, doctor, appointment, consultation, laboratory, prescription, and billing-related data.',
-    status: 'Design Project',
-    statusNote: 'A database and system design project. It is not deployed in a hospital.',
+      'A full-stack academic demo built with React, FastAPI, and MySQL. Staff manage patients, appointments, consultations, laboratory work, prescriptions, and billing; a separate patient portal shows each patient their own records and bookings.',
+    status: 'Academic Project',
+    statusNote: 'Uses synthetic demo data. It has not been reviewed or deployed for real clinical use.',
     year: '2026',
     presentation: 'schema',
     problem:
       'Hospital outpatient information can become fragmented when registration, appointments, consultations, laboratory records, prescriptions, and billing are managed separately.',
     solution:
-      'Design a centralized relational database that connects the major entities and maintains structured relationships between them. The schema is normalized so each fact is stored once and referenced by key.',
+      'Build a role-based application on a centralized MySQL schema. A FastAPI service enforces permissions and business rules for staff and patient workflows, while the React frontend presents each role’s tools.',
     stack: [
-      // Final database engine to confirm. Change this single entry when it is decided.
-      { name: 'PostgreSQL / MySQL', note: 'Relational database engine' },
-      { name: 'SQL' },
+      { name: 'React', note: 'Staff and patient interfaces' },
+      { name: 'JavaScript', note: 'Frontend application' },
+      { name: 'FastAPI', note: 'Python REST API' },
+      { name: 'Python', note: 'Backend services and validation' },
+      { name: 'MySQL', note: 'Relational database' },
+      { name: 'SQLAlchemy', note: 'Database models and sessions' },
     ],
     concepts: [
-      'Entity Relationship Diagram',
+      'Role-based access control',
+      'Record-level permissions',
+      'Appointment conflict checks',
+      'Transactional audit trail',
+      'Patient portal',
       'Relational schema',
       'Database normalization',
-      '1NF',
-      '2NF',
-      '3NF',
-      'Primary keys',
-      'Foreign keys',
-      'Relationships',
-      'Data dictionary',
-      'SQL',
     ],
     highlights: [
       {
-        title: 'First normal form',
-        body: 'Every field holds a single, atomic value, and there are no repeating groups.',
+        title: 'Role-aware workflows',
+        body: 'Staff roles have different permissions, and doctors are limited to patients under their care. The patient portal exposes only the signed-in patient’s records.',
       },
       {
-        title: 'Second normal form',
-        body: 'Every non-key attribute depends on the whole primary key, not just part of it.',
+        title: 'Connected visit record',
+        body: 'Appointments lead into consultations, lab requests, prescriptions, and a bill. Medical records combine the visit history in one patient timeline.',
       },
       {
-        title: 'Third normal form',
-        body: 'No transitive dependencies: non-key attributes depend on the key and nothing else.',
+        title: 'Billing with confirmation',
+        body: 'Bills draw from an editable price list, while patient-submitted payments remain pending until billing staff confirm or reject them.',
       },
       {
-        title: 'Keys and relationships',
-        body: 'Primary keys identify each record, and foreign keys connect patients, doctors, appointments, consultations and their outcomes.',
+        title: 'Changes are traceable',
+        body: 'An audit service writes record changes and history snapshots in the same database transaction as the underlying update.',
       },
     ],
+    scope: {
+      implemented: ['Staff dashboards and role-based access', 'Patient registration and appointment scheduling', 'Consultations, laboratory requests, and prescriptions', 'Billing, payment confirmation, and price list', 'Patient portal and audit trail'],
+      planned: [],
+    },
     architecture: {
-      title: 'Outpatient data flow',
-      caption: 'How a visit moves through the core entities.',
+      title: 'Application architecture',
+      caption: 'The React client uses the FastAPI service for all reads and writes; the API owns access rules and MySQL transactions.',
       nodes: [
-        { label: 'Patient', detail: 'Registration' },
-        { label: 'Appointment', detail: 'Patient + doctor + schedule' },
-        { label: 'Consultation', detail: 'Findings for the visit' },
-        { label: 'Lab · Prescription', detail: 'Orders from the consultation' },
-        { label: 'Billing', detail: 'Charges for the visit' },
+        { label: 'React', detail: 'Staff UI · patient portal' },
+        { label: 'FastAPI', detail: 'Routes · permissions' },
+        { label: 'Services', detail: 'Rules · transactions · audit' },
+        { label: 'MySQL', detail: 'Outpatient records' },
       ],
     },
     schema: {
-      note: 'Simplified overview of the core entities and how they relate. The full ERD, relational schema and data dictionary can be added below.',
+      note: 'Simplified view of the core visit tables. The implemented schema also includes accounts, schedules, pricing, payments, attachments, and audit history.',
       entities: [
-        { name: 'Patient', keys: [{ name: 'patient_id', kind: 'PK' }] },
-        { name: 'Doctor', keys: [{ name: 'doctor_id', kind: 'PK' }] },
+        { name: 'Patient', keys: [{ name: 'id', kind: 'PK' }] },
+        { name: 'Doctor', keys: [{ name: 'id', kind: 'PK' }] },
         {
           name: 'Appointment',
           keys: [
-            { name: 'appointment_id', kind: 'PK' },
+            { name: 'id', kind: 'PK' },
             { name: 'patient_id', kind: 'FK' },
             { name: 'doctor_id', kind: 'FK' },
           ],
@@ -295,44 +297,43 @@ export const projects: Project[] = [
         {
           name: 'Consultation',
           keys: [
-            { name: 'consultation_id', kind: 'PK' },
+            { name: 'id', kind: 'PK' },
             { name: 'appointment_id', kind: 'FK' },
           ],
         },
         {
-          name: 'Laboratory',
+          name: 'Lab Request',
           keys: [
-            { name: 'lab_record_id', kind: 'PK' },
+            { name: 'id', kind: 'PK' },
             { name: 'consultation_id', kind: 'FK' },
           ],
         },
         {
           name: 'Prescription',
           keys: [
-            { name: 'prescription_id', kind: 'PK' },
+            { name: 'id', kind: 'PK' },
             { name: 'consultation_id', kind: 'FK' },
           ],
         },
         {
           name: 'Billing',
           keys: [
-            { name: 'billing_id', kind: 'PK' },
-            { name: 'appointment_id', kind: 'FK' },
+            { name: 'id', kind: 'PK' },
+            { name: 'consultation_id', kind: 'FK' },
           ],
         },
       ],
       relations: [
         { from: 'Patient', to: 'Appointment', cardinality: '1 — N', label: 'books' },
         { from: 'Doctor', to: 'Appointment', cardinality: '1 — N', label: 'attends' },
-        { from: 'Appointment', to: 'Consultation', cardinality: '1 — 1', label: 'results in' },
-        { from: 'Consultation', to: 'Laboratory', cardinality: '1 — N', label: 'orders' },
+        { from: 'Appointment', to: 'Consultation', cardinality: '1 — 0..1', label: 'may lead to' },
+        { from: 'Consultation', to: 'Lab Request', cardinality: '1 — N', label: 'orders' },
         { from: 'Consultation', to: 'Prescription', cardinality: '1 — N', label: 'issues' },
-        { from: 'Appointment', to: 'Billing', cardinality: '1 — 1', label: 'is billed by' },
+        { from: 'Consultation', to: 'Billing', cardinality: '1 — 0..1', label: 'may be billed by' },
       ],
     },
-    images: [],
-    imagePlaceholders: ['Entity Relationship Diagram', 'Relational schema', 'Data dictionary'],
-    links: { github: null, demo: null },
+    images: [{ src: 'hospital/sign-in.png', caption: 'Staff and patient portal sign-in', alt: 'Hospital Outpatient Management sign-in form in dark mode.', kind: 'desktop' }],
+    links: { github: 'https://github.com/Hospital-System-Outpatient-Infoman/Hospital-System-Outpatient-INFOMAN', demo: null },
     cinnabyte: false,
   },
 
@@ -430,144 +431,187 @@ export const projects: Project[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'sellbytes',
+    slug: 'resto-rant',
     index: '04',
-    title: 'SellBytes',
-    shortTitle: 'SellBytes',
-    category: 'E-commerce Platform',
-    headline: 'A storefront with checkout, inventory, and order management.',
+    title: 'Resto Rant',
+    shortTitle: 'Resto Rant',
+    category: 'Restaurant Reservation System',
+    headline: 'Table booking built around real availability and clear payment review.',
     summary:
-      'SellBytes is an e-commerce platform that connects product discovery, ordering, inventory, and payment workflows into one digital storefront: a server-rendered Astro app on a single PostgreSQL database, with an admin back office.',
-    status: 'In Development',
-    statusNote:
-      'Runs locally on PostgreSQL with seeded sample data. Payments run through a built-in test gateway; a Stripe adapter is written but not yet verified.',
+      'A full-stack restaurant reservation system built with Java, Spring Boot, and a browser-based frontend. Customers choose tables and see package prices before booking; staff manage reservations, tables, and manual GCash payment reviews.',
+    status: 'Academic Project',
+    statusNote: 'Demo mode uses a local H2 database. GCash transfers and refunds are recorded and reviewed manually; the app does not process payments itself.',
     year: '2026',
-    presentation: 'storefront',
+    presentation: 'architecture',
     problem:
-      'An online store has to connect product browsing, carts, checkout, payment, stock levels and fulfilment. When these live in separate tools, stock gets oversold and orders can be marked paid before a payment is confirmed.',
+      'Restaurant reservations need to account for party size, table combinations, overlapping time slots, and payment status while giving staff a reliable way to review bookings.',
     solution:
-      'One Astro application on one PostgreSQL database. Checkout runs in a single transaction that re-prices the cart and reserves stock, and an order is only marked paid when a signed, idempotent payment event confirms it. Admins manage orders, products and inventory from the same system.',
+      'A Spring Boot API keeps booking rules in domain and service layers, rechecks table availability inside a transaction, and records price snapshots and payment review states. A web interface gives customers a booking flow and staff an administration dashboard.',
     stack: [
-      { name: 'Astro', note: 'Server-rendered storefront and admin' },
-      { name: 'TypeScript', note: 'Strict mode' },
-      { name: 'PostgreSQL', note: 'Raw SQL via node-postgres' },
-      { name: 'REST API', note: 'Catalog, cart, orders, payments' },
-      { name: 'Node.js', note: 'Server runtime, crypto, pg driver' },
-      { name: 'Payments API', status: 'partial', note: 'Test gateway works end to end; Stripe adapter unverified' },
-      { name: 'Zod', note: 'Shared validation' },
-      { name: 'Tailwind CSS' },
+      { name: 'Java', note: 'Domain and backend logic' },
+      { name: 'Spring Boot', note: 'REST API and security' },
+      { name: 'JavaScript', note: 'Customer and admin interface' },
+      { name: 'MySQL', note: 'Production-style relational database option' },
+      { name: 'H2', note: 'Local demo database' },
+      { name: 'Spring Data JPA', note: 'Persistence layer' },
+      { name: 'Flyway', note: 'Schema migrations' },
     ],
     concepts: [
-      'Transactional checkout',
-      'Row-level locking',
-      'Payment provider abstraction',
-      'Signed webhooks (HMAC)',
-      'Idempotent event handling',
-      'Order state machine',
-      'Full-text + trigram search',
-      'Session authentication',
+      'Encapsulation',
+      'Inheritance and polymorphism',
+      'Service abstraction',
+      'Transactional reservations',
+      'Database locking',
+      'Role-based access control',
+      'Manual payment verification',
     ],
     highlights: [
       {
-        title: 'No overselling',
-        body: 'Checkout locks inventory rows, re-prices every line from the database and decrements stock in a single transaction.',
+        title: 'Tables that really fit',
+        body: 'Customers can select or combine 2-, 4-, and 6-seat tables, or let the system choose a sufficient group for their party.',
       },
       {
-        title: 'Paid means verified',
-        body: 'Only a signed, idempotent payment event can move an order from pending to processing. Replays and amount mismatches are rejected.',
+        title: 'Overlap protection',
+        body: 'The booking service rechecks availability after acquiring a database lock, so concurrent requests cannot reserve the same table for overlapping times.',
       },
       {
-        title: 'Search that forgives typos',
-        body: 'PostgreSQL full-text search over weighted fields, combined with trigram similarity for misspellings.',
+        title: 'Price snapshots',
+        body: 'The package price of each selected table is shown before booking and stored with the reservation, preserving the agreed amount if prices later change.',
       },
       {
-        title: 'History that stays put',
-        body: 'Orders snapshot the customer, address and line items at checkout, so later edits never rewrite past orders.',
+        title: 'Staff-reviewed payments',
+        body: 'Customers submit a GCash transfer reference and optional receipt. Staff verify or reject it, and manual refunds keep an audit history.',
       },
     ],
     scope: {
       implemented: [
-        'Catalog with category tree, filters, facets and search',
-        'Product pages with variants and reviews',
-        'Database-backed cart with discount codes',
-        'Transactional checkout that reserves stock',
-        'Test-mode payment flow, end to end',
-        'Customer accounts and order tracking',
-        'Admin dashboard, orders, products and inventory',
+        'Customer registration and table booking',
+        'Date-first availability and table assignment',
+        'Customer reservation history and cancellation',
+        'Admin dashboard for bookings, tables, and customers',
+        'Package pricing and manual payment review',
+        'Role-based access and automated tests',
       ],
-      planned: [
-        'Verified Stripe integration',
-        'Refunds through the payment provider',
-        'Email notifications',
-        'Automated tests and deployment',
-      ],
+      planned: [],
     },
     architecture: {
       title: 'System architecture',
-      caption: 'Pages and API routes share one service layer. Payments plug in behind a provider interface.',
+      caption: 'The browser calls Spring Boot controllers; services enforce reservation rules and persist through repositories.',
       nodes: [
-        { label: 'Astro', detail: 'Storefront · account · admin' },
-        { label: 'Product / Order System', detail: 'Services · REST API' },
-        { label: 'PostgreSQL', detail: 'Catalog · carts · orders' },
-        { label: 'Payments API', detail: 'Test gateway · Stripe adapter', status: 'partial' },
+        { label: 'Browser UI', detail: 'HTML · CSS · JavaScript' },
+        { label: 'Spring Boot', detail: 'Controllers · security' },
+        { label: 'Domain Services', detail: 'Booking · pricing · payments' },
+        { label: 'Spring Data JPA', detail: 'Repositories · migrations' },
+        { label: 'MySQL / H2', detail: 'Application · demo data' },
       ],
     },
-    flow: [
-      { label: 'Product Discovery', detail: 'Catalog · search · filters' },
-      { label: 'Product Database', detail: 'Products · variants · stock' },
-      { label: 'Cart / Order', detail: 'Transactional checkout' },
-      { label: 'Payment', detail: 'Test gateway · Stripe unverified', status: 'partial' },
-      { label: 'Order Management', detail: 'Admin back office' },
+    images: [{ src: 'resto-rant/reservation-demo.jpg', caption: 'Reservation confirmation from the earlier checkout demo', alt: 'Resto Rant confirmation for a twelve-person booking across two tables in the earlier deposit demo.', kind: 'desktop' }],
+    links: { github: 'https://github.com/enzmonz/Resto-Rant-OOP-System', demo: null },
+    cinnabyte: false,
+  },
+  {
+    slug: 'intramuros-battle-for-manila',
+    index: '05',
+    title: 'Intramuros – Battle for Manila',
+    shortTitle: 'Intramuros: Battle for Manila',
+    category: 'Command & Conquer Map Design',
+    headline: 'An eight-player, Manila-inspired battlefield for Generals: Zero Hour.',
+    summary:
+      'A custom Command & Conquer: Generals – Zero Hour map set around a fictionalized Intramuros. It brings together eight player starts, connected roads and bridges, urban districts, and a PLM-inspired campus.',
+    status: 'In Development',
+    statusNote: 'The current map package passes static route and placement checks; its latest revisions still need live in-game testing.',
+    year: '2026',
+    presentation: 'game',
+    stack: [
+      { name: 'Command & Conquer: Generals – Zero Hour', note: 'Target game and native map assets' },
+      { name: 'Python', note: 'Map generation and validation scripts' },
     ],
+    concepts: ['Level layout', 'Route connectivity', 'Procedural map generation', 'Game AI configuration'],
+    highlights: [
+      {
+        title: 'Manila-inspired setting',
+        body: 'The map places recognizable areas such as Intramuros, Fort Santiago, Rizal Park, and a PLM-inspired campus into a fictional skirmish layout.',
+      },
+      {
+        title: 'Eight connected starts',
+        body: 'Map checks verify routes from all eight player starts to the center and preserve bridge and base-building clearances.',
+      },
+      {
+        title: 'Map-local AI profile',
+        body: 'A custom AI configuration adjusts construction and team-production pacing for the map. Its latest behavior has not yet been measured in a live match.',
+      },
+    ],
+    scope: {
+      implemented: ['Eight-player map package', 'Manila-inspired terrain and districts', 'Static route and placement validation'],
+      planned: ['Live multiplayer and balance testing of the latest revision'],
+    },
+    architecture: { title: 'Map workflow', caption: '', nodes: [] },
     images: [
       {
-        src: 'sellbytes/home.png',
-        alt: 'The SellBytes storefront home page with a hero headline, product search and a featured gaming PC.',
-        caption: 'Storefront',
+        src: 'intramuros/terrain-review.png',
+        alt: 'Labeled schematic terrain review of the Intramuros map, showing the river, bridges, city districts, PLM, and eight-player road network.',
+        caption: 'Terrain review (schematic, not a game screenshot)',
         kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/catalog.png',
-        alt: 'The SellBytes catalog with a category tree, brand filters, sorting and product cards.',
-        caption: 'Catalog and filters',
-        kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/product.png',
-        alt: 'A SellBytes product page with an image gallery, variant picker, stock status and add-to-cart actions.',
-        caption: 'Product page',
-        kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/cart.png',
-        alt: 'The SellBytes cart with quantity controls, a free-shipping progress bar, an order summary and a discount code field.',
-        caption: 'Cart',
-        kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/checkout.png',
-        alt: 'The SellBytes checkout details step with contact and shipping forms and an order summary.',
-        caption: 'Checkout',
-        kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/admin-dashboard.png',
-        alt: 'The SellBytes admin dashboard with sales tiles, a daily revenue chart and orders by status, populated with seeded sample data.',
-        caption: 'Admin dashboard (sample data)',
-        kind: 'desktop',
-      },
-      {
-        src: 'sellbytes/mobile-product.png',
-        alt: 'A SellBytes product page at phone width with a compact header, search and image gallery.',
-        caption: 'Product page on mobile',
-        kind: 'mobile',
       },
     ],
-    links: {
-      github: 'https://github.com/enzmonz/Sellbytes',
-      demo: null,
+    links: { github: null, demo: null },
+    cinnabyte: false,
+  },
+  {
+    slug: 'pixel-legends-ng-maynila',
+    index: '06',
+    title: 'Pixel Legends ng Maynila',
+    shortTitle: 'Pixel Legends',
+    category: 'Game Development',
+    headline: 'A pixel-art RPG where solving math questions powers each attack.',
+    summary:
+      'A turn-based roguelike RPG for Windows built with Python and Pygame. Players choose a hero, solve a math question to attack, and progress through World or Infinite mode.',
+    status: 'In Development',
+    statusNote: 'World and Infinite modes are playable. The project remains in active development.',
+    year: '2026',
+    presentation: 'game',
+    stack: [
+      { name: 'Python', note: 'Game logic' },
+      { name: 'Pygame', note: 'Rendering and input' },
+      { name: 'SQLite', note: 'Local saves' },
+      { name: 'Supabase', note: 'Optional accounts and online progress' },
+    ],
+    concepts: ['Turn-based combat', 'Procedural questions', 'Roguelike progression', 'Local saves', 'Online multiplayer'],
+    highlights: [
+      {
+        title: 'Math-driven combat',
+        body: 'A correct answer lets the chosen hero attack; a mistake or timeout gives the enemy a counterattack.',
+      },
+      {
+        title: 'Two ways to play',
+        body: 'World mode has four maps of ten stages each. Infinite mode mixes topics and continues as long as the squad survives.',
+      },
+      {
+        title: 'Solo and online play',
+        body: 'The game runs offline with local saves, while optional account features support online progress and multiplayer.',
+      },
+    ],
+    scope: {
+      implemented: ['World and Infinite modes', 'Math-based turn combat', 'Local saves', 'Bestiary and hero summoning', 'Optional online multiplayer'],
+      planned: [],
     },
-    cinnabyte: true,
+    architecture: { title: 'Game architecture', caption: '', nodes: [] },
+    images: [
+      {
+        src: 'pixel-legends/battle.jpg',
+        alt: 'Pixel Legends battle screen with four heroes facing a duwende in a pixel-art courtyard.',
+        caption: 'Turn-based battle',
+        kind: 'desktop',
+      },
+      {
+        src: 'pixel-legends/world-map.jpg',
+        alt: 'Pixel Legends World mode showing four maps and the first stage selection.',
+        caption: 'World mode',
+        kind: 'desktop',
+      },
+    ],
+    links: { github: 'https://github.com/Pixel-Legends-Ng-Maynila/Pixel-Legends-Ng-Maynila-Game', demo: null },
+    cinnabyte: false,
   },
 ];
 

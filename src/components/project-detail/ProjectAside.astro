@@ -10,6 +10,7 @@ import LinkButton from '@/components/ui/LinkButton.astro';
 import StatusPill from '@/components/ui/StatusPill.astro';
 import TechChip from '@/components/ui/TechChip.astro';
 import type { Project } from '@/data/projects';
+import { site } from '@/data/site';
 import { optionalLink } from '@/lib/links';
 import { cn } from '@/lib/cn';
 
@@ -45,7 +46,7 @@ const titleId = `${project.slug}-details-title`;
         <dt>Year</dt>
         <dd class="tabular-nums">{project.year}</dd>
       </div>
-      <div class="pa-row pa-row--block">
+      {project.stack.length > 0 && <div class="pa-row pa-row--block">
         <dt>Stack</dt>
         <dd>
           <ul class="pa-chips">
@@ -58,11 +59,11 @@ const titleId = `${project.slug}-details-title`;
             }
           </ul>
         </dd>
-      </div>
-      <div class="pa-row pa-row--block">
+      </div>}
+      {(github.href || demo.href || site.showPlaceholders) && <div class="pa-row pa-row--block">
         <dt>Links</dt>
         <dd class="pa-links">
-          <LinkButton
+          {(github.href || site.showPlaceholders) && <LinkButton
             href={github.href}
             label="GitHub"
             icon="github"
@@ -70,17 +71,17 @@ const titleId = `${project.slug}-details-title`;
             trailing={github.href ? 'up-right' : 'none'}
             external={github.external}
             missing={github.missing}
-          />
-          <LinkButton
+          />}
+          {(demo.href || site.showPlaceholders) && <LinkButton
             href={demo.href}
             label="Live demo"
             size="sm"
             trailing={demo.href ? 'up-right' : 'none'}
             external={demo.external}
             missing={demo.missing}
-          />
+          />}
         </dd>
-      </div>
+      </div>}
     </dl>
 
     {

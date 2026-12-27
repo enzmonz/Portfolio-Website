@@ -44,7 +44,7 @@ export const experience: ExperienceEntry[] = [
       'Designing REST APIs and planning legacy system modernization.',
     ],
     tech: ['React', 'React Native', 'TypeScript', 'Node.js', 'PostgreSQL', 'Astro'],
-    projects: ['cinnabytehq', 'sellbytes', 'mobile-booking'],
+    projects: ['cinnabytehq', 'mobile-booking'],
     logo: 'cinnabyte',
     monogram: 'CB',
     url: null,

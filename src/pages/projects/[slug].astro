@@ -52,11 +52,11 @@ interface SectionMeta {
 }
 
 const plan: [SectionKey, string, boolean][] = [
-  ['overview', 'Problem & solution', true],
+  ['overview', 'Problem & solution', Boolean(project.problem && project.solution)],
   ['stack', 'Technologies', project.stack.length > 0],
   ['architecture', 'Architecture', project.architecture.nodes.length > 0],
   ['normalization', 'Normalization', Boolean(schema)],
-  ['notes', 'Engineering notes', !schema && notes.length > 0],
+  ['notes', 'Engineering notes', notes.length > 0],
   ['concepts', 'Key technical concepts', project.concepts.length > 0],
   ['scope', 'Scope', Boolean(project.scope && (project.scope.implemented.length || project.scope.planned.length))],
 ];
@@ -72,13 +72,13 @@ plan
 <Layout title={`${project.title} — Enzo Monzon`} description={project.summary} type="article" page="project">
   <article class="pd" data-project={project.slug}>
     <ProjectHero project={project} total={projects.length} />
-    <ProjectPreview project={project} />
+    {(project.images.length > 0 || Boolean(schema)) && <ProjectPreview project={project} />}
 
     <div class="container-page">
       <div class="pd-body">
         <div class="pd-main">
           {
-            sections.overview && (
+            sections.overview && project.problem && project.solution && (
               <DetailSection {...sections.overview}>
                 <ProblemSolution problem={project.problem} solution={project.solution} />
               </DetailSection>
@@ -122,7 +122,6 @@ plan
             sections.normalization && (
               <DetailSection {...sections.normalization}>
                 <NormalizationSteps />
-                {notes.length > 0 && <NotesGrid notes={notes} class="mt-12" />}
               </DetailSection>
             )
           }

@@ -8,6 +8,7 @@ import Icon from '@/components/ui/Icon.astro';
 import LinkButton from '@/components/ui/LinkButton.astro';
 import StatusPill from '@/components/ui/StatusPill.astro';
 import type { Project } from '@/data/projects';
+import { site } from '@/data/site';
 import { optionalLink } from '@/lib/links';
 
 interface Props {
@@ -56,7 +57,7 @@ const position = Number.parseInt(project.index, 10);
 
       <div class="ph-side enter" style="--d: 4">
         <div class="flex flex-wrap gap-3">
-          <LinkButton
+          {(github.href || site.showPlaceholders) && <LinkButton
             href={github.href}
             label="GitHub"
             icon="github"
@@ -64,15 +65,15 @@ const position = Number.parseInt(project.index, 10);
             trailing={github.href ? 'up-right' : 'none'}
             external={github.external}
             missing={github.missing}
-          />
-          <LinkButton
+          />}
+          {(demo.href || site.showPlaceholders) && <LinkButton
             href={demo.href}
             label="Live demo"
             variant="secondary"
             trailing={demo.href ? 'up-right' : 'none'}
             external={demo.external}
             missing={demo.missing}
-          />
+          />}
         </div>
 
         {

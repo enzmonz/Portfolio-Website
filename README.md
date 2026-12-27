@@ -189,7 +189,7 @@ src/assets/projects/<project>/
 For example:
 
 ```text
-src/assets/projects/sellbytes/home.png
+src/assets/projects/pixel-legends/battle.jpg
 ```
 
 The build process automatically optimizes supported project images for the website.

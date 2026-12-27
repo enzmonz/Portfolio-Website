@@ -1,0 +1,76 @@
+---
+/** A project chapter led by an implemented application architecture. */
+import ArchitectureDiagram from '@/components/visuals/ArchitectureDiagram.astro';
+import type { Project } from '@/data/projects';
+import Chapter from './Chapter.astro';
+import ChapterHead from './ChapterHead.astro';
+import ProjectActions from './ProjectActions.astro';
+import ProjectStack from './ProjectStack.astro';
+import { cardHeadingId } from './util';
+
+interface Props {
+  project: Project;
+  total: number;
+}
+
+const { project, total } = Astro.props;
+---
+
+<Chapter project={project} total={total} numberSide="left" class="ac">
+  <div class="ac-grid">
+    <div class="ac-copy">
+      <ChapterHead project={project} headingId={cardHeadingId(project)} />
+      <p class="ac-summary" data-reveal style="--d: 3">{project.summary}</p>
+      <div class="ac-foot" data-reveal style="--d: 4">
+        <ProjectStack project={project} />
+        <ProjectActions project={project} github={Boolean(project.links.github)} />
+      </div>
+    </div>
+    <div class="ac-stage" data-reveal style="--d: 2">
+      <ArchitectureDiagram
+        nodes={project.architecture.nodes}
+        title={project.architecture.title}
+        caption={project.architecture.caption}
+        orientation="vertical"
+        size="sm"
+        framed
+        label={`${project.shortTitle} architecture`}
+      />
+    </div>
+  </div>
+</Chapter>
+
+<style>
+  .ac-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .ac-copy {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .ac-summary {
+    max-width: 62ch;
+    color: var(--fg-muted);
+    line-height: 1.75;
+  }
+
+  .ac-foot {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .ac-stage {
+    min-width: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .ac-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+</style>

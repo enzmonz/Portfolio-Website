@@ -1,6 +1,6 @@
 ---
 /**
- * 01 — Selected work. Four editorial "chapters" instead of a grid of cards:
+ * 01 — Selected work. Editorial chapters instead of a grid of cards:
  * each opens with a hairline rule and mono coordinates, carries a huge
  * outlined pixel numeral, and gets the composition its `presentation` asks
  * for (src/data/projects.ts), in data order. Text and visuals alternate
@@ -15,16 +15,20 @@
  */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { projects, type Project } from '@/data/projects';
+
 import FlagshipChapter from './projects/FlagshipChapter.astro';
+import ScreenshotChapter from './projects/ScreenshotChapter.astro';
 import MobileChapter from './projects/MobileChapter.astro';
-import SchemaChapter from './projects/SchemaChapter.astro';
-import StorefrontChapter from './projects/StorefrontChapter.astro';
+import LayeredChapter from './projects/LayeredChapter.astro';
+import { decks } from './projects/decks';
+
 
 const chapters = {
   flagship: FlagshipChapter,
-  schema: SchemaChapter,
+  schema: ScreenshotChapter,
   mobile: MobileChapter,
-  storefront: StorefrontChapter,
+  game: ScreenshotChapter,
+  architecture: ScreenshotChapter,
 } satisfies Record<Project['presentation'], unknown>;
 
 const key = [
@@ -86,7 +90,7 @@ const fragmentStyle = (f: (typeof fragments)[number]) =>
         eyebrow="Selected work"
         id="projects-title"
         title={`Practical software, <span class="text-fg-subtle">from schema to screen.</span>`}
-        lede="Internal tools, database design, mobile apps, and e-commerce."
+        lede="Internal tools, healthcare software, mobile apps, restaurant booking, maps, and games."
       />
 
       <div class="pj-key" data-reveal style="--d: 3">
@@ -107,10 +111,15 @@ const fragmentStyle = (f: (typeof fragments)[number]) =>
     <ol class="pj-list" role="list" aria-label="Projects">
       {
         projects.map((project) => {
+          const deck = decks[project.slug];
           const ProjectChapter = chapters[project.presentation];
           return (
             <li class="pj-item">
-              <ProjectChapter project={project} total={projects.length} />
+              {deck ? (
+                <LayeredChapter project={project} total={projects.length} deck={deck} />
+              ) : (
+                <ProjectChapter project={project} total={projects.length} />
+              )}
             </li>
           );
         })

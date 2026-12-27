@@ -2,7 +2,7 @@
 /**
  * Full-width visual preview under the project header. The treatment follows
  * `project.presentation`:
- *   - flagship / storefront → screenshot Gallery
+ *   - flagship / game → screenshot Gallery
  *   - mobile → interactive BookingPhone beside phone-sized screenshot slots
  *   - schema → full SchemaDiagram, then slots for the design documents
  * A project without screenshots or a dedicated visual falls back to slots.
@@ -19,6 +19,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const visualLabel = project.slug === 'intramuros-battle-for-manila' ? 'project visual' : 'screenshot';
 
 const slots = site.showPlaceholders ? (project.imagePlaceholders ?? []) : [];
 const mode =
@@ -36,7 +37,7 @@ const pending = (n: number) => `${n} to be added`;
 
 const hint =
   mode === 'gallery'
-    ? `${shots} ${shots === 1 ? 'screenshot' : 'screenshots'}`
+    ? `${shots} ${visualLabel}${shots === 1 ? '' : 's'}`
     : mode === 'schema'
       ? 'Simplified entity overview'
       : mode === 'slots' && slots.length
@@ -63,7 +64,7 @@ const hint =
     {
       mode === 'gallery' && (
         <>
-          <Gallery images={project.images} label={`${project.shortTitle} screenshots`} idPrefix="detail" />
+          <Gallery images={project.images} label={`${project.shortTitle} ${visualLabel}s`} idPrefix="detail" />
           {slots.length > 0 && (
             <ul class="pv-slots mt-8" data-kind="desktop" aria-label="Screenshots to be added">
               {slots.map((label) => (
@@ -113,6 +114,7 @@ const hint =
     {
       mode === 'schema' && project.schema && (
         <>
+          {project.images.length > 0 && <Gallery images={project.images} label={project.shortTitle + ' screenshots'} idPrefix="detail" />}
           <SchemaDiagram schema={project.schema} variant="full" />
           {slots.length > 0 && (
             <div class="mt-10">

@@ -1,0 +1,115 @@
+---
+/** Project overview with a pointer-responsive screenshot. */
+import ProjectShot from '@/components/ui/ProjectShot.astro';
+import type { Project } from '@/data/projects';
+import Chapter from './Chapter.astro';
+import ChapterHead from './ChapterHead.astro';
+import ProjectActions from './ProjectActions.astro';
+import ProjectStack from './ProjectStack.astro';
+import { cardHeadingId } from './util';
+
+interface Props {
+  project: Project;
+  total: number;
+}
+
+const { project, total } = Astro.props;
+const cover = project.images[0];
+---
+
+<Chapter project={project} total={total} numberSide={Number(project.index) % 2 ? 'left' : 'right'} class="gc">
+  <div class="gc-grid" data-reverse={Number(project.index) % 2 === 0 ? '' : undefined}>
+    <div class="gc-copy">
+      <ChapterHead project={project} headingId={cardHeadingId(project)} />
+      <p class="gc-summary" data-reveal style="--d: 3">{project.summary}</p>
+      <div class="gc-foot" data-reveal style="--d: 4">
+        <ProjectStack project={project} />
+        <ProjectActions project={project} github={Boolean(project.links.github)} />
+      </div>
+    </div>
+    {
+      cover && (
+        <div data-pj-pointer><figure class="gc-visual" data-reveal style="--d: 2">
+          <div class="gc-image" data-map={project.slug === 'intramuros-battle-for-manila' ? '' : undefined}>
+            <ProjectShot image={cover} sizes="(min-width: 64rem) 40vw, calc(100vw - 3rem)" class="gc-shot" />
+          </div>
+          <figcaption>{cover.caption}</figcaption>
+        </figure></div>
+      )
+    }
+  </div>
+</Chapter>
+
+<style>
+  .gc-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .gc-copy {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .gc-summary {
+    max-width: 62ch;
+    color: var(--fg-muted);
+    line-height: 1.75;
+  }
+
+  .gc-foot {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .gc-visual {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    box-shadow: 0 1.25rem 3.5rem color-mix(in oklab, black 18%, transparent);
+  }
+
+  .gc-image {
+    height: clamp(15rem, 33vw, 27rem);
+    overflow: hidden;
+    background: #19211f;
+  }
+
+  .gc-image :global(.gc-shot) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .gc-image[data-map] :global(.gc-shot) {
+    object-fit: contain;
+  }
+
+  figcaption {
+    padding: 0.75rem 0.25rem 0.1rem;
+    color: var(--fg-subtle);
+    font: 0.6875rem/1.5 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-pj-pointer] .gc-image {
+      transform: perspective(1600px) rotateX(calc(var(--py, 0) * -3deg)) rotateY(calc(var(--px, 0) * 4deg));
+      transition: transform 180ms ease-out;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .gc-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .gc-grid[data-reverse] .gc-copy {
+      order: 2;
+    }
+  }
+</style>
