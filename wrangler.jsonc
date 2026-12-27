@@ -1,0 +1,11 @@
+{
+  // Every page is prerendered, so Cloudflare serves dist/ as static files.
+  // Without this file Wrangler configures the project itself on each deploy.
+  "name": "portfolio-website",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
